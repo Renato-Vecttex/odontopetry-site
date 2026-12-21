@@ -118,7 +118,7 @@ function Header() {
       transition={
         reduzirMovimento
           ? { duration: 0 }
-          : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }
+          : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
       }
       style={{ pointerEvents: visivel ? 'auto' : 'none' }}
       className="fixed inset-x-0 top-0 z-50 border-b border-teal-main/10 bg-white/85 backdrop-blur-md"
