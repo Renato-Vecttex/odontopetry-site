@@ -21,7 +21,6 @@ import {
   MessageCircle,
   Star,
   HeartHandshake,
-  CalendarCheck,
   Award,
   ChevronDown,
 } from 'lucide-react'
@@ -141,161 +140,86 @@ function Header() {
 }
 
 function Hero() {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const yBg = useTransform(scrollYProgress, [0, 1], [0, 140])
-  const yCard = useTransform(scrollYProgress, [0, 1], [0, -60])
-  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25])
-
-  const titulo = 'O cuidado com o seu sorriso começa muito antes da cadeira.'
-  const palavras = titulo.split(' ')
-
+  // Primeira tela minimalista: só o nome da clínica, muito respiro e os botões.
   return (
-    <section id="inicio" ref={ref} className="relative overflow-hidden bg-teal-mist pt-32 pb-24">
-      <motion.div style={{ y: yBg }} className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-32 -right-32 h-[480px] w-[480px] rounded-full bg-teal-main/15 blur-3xl" />
-        <div className="absolute top-64 -left-40 h-[420px] w-[420px] rounded-full bg-teal-soft blur-3xl" />
-        <div className="absolute right-[12%] top-28 hidden text-teal-main/15 lg:block">
-          <LogoMark className="animate-float-slow h-44 w-44" />
-        </div>
-      </motion.div>
+    <section
+      id="inicio"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-b from-teal-mist via-white to-white px-5 pt-24 pb-16"
+    >
+      {/* Brilho suave de fundo, sem poluir */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute top-1/2 left-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-main/[0.07] blur-3xl" />
+      </div>
 
-      <motion.div style={{ opacity }} className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.7 }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-main/25 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal-deep"
-          >
-            <MapPin className="h-3.5 w-3.5" /> {clinica.cidade} · há cerca de {clinica.anosExperiencia} anos
-          </motion.p>
-
-          <h1 className="font-display text-4xl leading-[1.12] font-bold text-teal-deep sm:text-5xl lg:text-[3.4rem]">
-            {palavras.map((palavra, i) => (
-              <motion.span
-                key={i}
-                className="inline-block"
-                initial={{ opacity: 0, y: 26, rotateX: 40 }}
-                animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                transition={{ delay: 0.25 + i * 0.07, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {palavra}&nbsp;
-              </motion.span>
-            ))}
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.95, duration: 0.75 }}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70"
-          >
-            Na {clinica.nome}, a gente vai além da atenção com a sua saúde bucal:
-            te damos razões para sorrir — com acolhimento, técnica e o tempo que
-            cada paciente merece.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.1, duration: 0.75 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
-            <a
-              href={clinica.whatsappLink}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full bg-teal-main px-7 py-3.5 font-semibold text-white shadow-xl shadow-teal-main/30 transition hover:-translate-y-0.5 hover:bg-teal-deep"
-            >
-              <MessageCircle className="h-5 w-5" />
-              Agendar pelo WhatsApp
-            </a>
-            <a
-              href="#tratamentos"
-              className="inline-flex items-center gap-2 rounded-full border border-teal-main/30 bg-white px-7 py-3.5 font-semibold text-teal-deep transition hover:-translate-y-0.5 hover:border-teal-main"
-            >
-              Ver tratamentos
-              <ChevronDown className="h-4 w-4" />
-            </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.35, duration: 0.8 }}
-            className="mt-10 flex flex-wrap gap-x-10 gap-y-4"
-          >
-            <div>
-              <p className="font-display text-3xl font-bold text-teal-deep">
-                <Counter to={clinica.anosExperiencia} suffix="+" />
-              </p>
-              <p className="text-sm text-ink/60">anos de experiência</p>
-            </div>
-            <div>
-              <p className="font-display text-3xl font-bold text-teal-deep">
-                <Counter to={1400} suffix="+" />
-              </p>
-              <p className="text-sm text-ink/60">seguidores no Instagram</p>
-            </div>
-            <div>
-              <p className="flex items-center gap-1.5 font-display text-3xl font-bold text-teal-deep">
-                5<Star className="h-6 w-6 fill-amber-400 text-amber-400" />
-              </p>
-              <p className="text-sm text-ink/60">cuidado em cada detalhe</p>
-            </div>
-          </motion.div>
-        </div>
-
-        <motion.div style={{ y: yCard }} className="relative">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 40 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-            className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-teal-main via-teal-deep to-[#083f49] p-9 text-white shadow-2xl shadow-teal-deep/30"
-          >
-            <div className="absolute -right-10 -bottom-10 text-white/10">
-              <LogoMark className="h-56 w-56" />
-            </div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/70">
-              {clinica.nome} · {clinica.cidade}
-            </p>
-            <p className="mt-5 font-display text-3xl leading-snug font-bold">
-              “O sorriso é o mais sincero cartão de visitas.”
-            </p>
-            <p className="mt-4 leading-relaxed text-white/80">
-              Por isso cuidamos da sua saúde bucal com calma, escuta e
-              planejamento — para você sorrir sem pensar duas vezes.
-            </p>
-            <div className="mt-8 flex items-center gap-4 border-t border-white/20 pt-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15 font-display text-lg font-bold">
-                AP
-              </div>
-              <div>
-                <p className="font-semibold">{clinica.responsavel}</p>
-                <p className="text-sm text-white/70">
-                  {clinica.cargo} · {clinica.cro}
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.15, duration: 0.8 }}
-            className="animate-float-slow absolute -bottom-7 -left-4 flex items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-xl shadow-teal-deep/15 sm:-left-8"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-teal-soft text-teal-main">
-              <CalendarCheck className="h-5 w-5" />
-            </span>
-            <span>
-              <span className="block text-sm font-bold text-teal-deep">Agenda aberta</span>
-              <span className="block text-xs text-ink/60">Seg a sex · 8h às 18h</span>
-            </span>
-          </motion.div>
+      <div className="relative mx-auto max-w-3xl text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="flex justify-center text-teal-main"
+        >
+          <LogoMark className="h-16 w-16" />
         </motion.div>
-      </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 font-display text-6xl leading-[1.05] font-bold tracking-tight text-teal-deep sm:text-7xl lg:text-8xl"
+        >
+          {clinica.nome}
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-5 text-sm font-semibold tracking-[0.42em] text-teal-main uppercase sm:text-base"
+        >
+          {clinica.slogan}
+        </motion.p>
+
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ delay: 0.85, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-10 h-px w-24 bg-teal-main/40"
+        />
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.05, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+        >
+          <a
+            href={clinica.whatsappLink}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2.5 rounded-full bg-teal-main px-8 py-4 font-semibold text-white shadow-xl shadow-teal-main/25 transition hover:-translate-y-0.5 hover:bg-teal-deep"
+          >
+            <MessageCircle className="h-5 w-5" />
+            Agendar pelo WhatsApp
+          </a>
+          <a
+            href="#tratamentos"
+            className="inline-flex items-center gap-2 rounded-full border border-teal-main/30 bg-white px-8 py-4 font-semibold text-teal-deep transition hover:-translate-y-0.5 hover:border-teal-main"
+          >
+            Ver tratamentos
+          </a>
+        </motion.div>
+      </div>
+
+      <motion.a
+        href="#sobre"
+        aria-label="Rolar para baixo"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.6, duration: 1 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-teal-main/60 transition hover:text-teal-main"
+      >
+        <ChevronDown className="h-7 w-7 animate-bounce" />
+      </motion.a>
     </section>
   )
 }
@@ -341,7 +265,7 @@ function Sobre() {
         <Reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-teal-main">Sobre a clínica</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold text-teal-deep">
-            Tradição em Gravataí, cuidado em cada sorriso
+            O cuidado com o seu sorriso começa muito antes da cadeira.
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-ink/70">
             Há cerca de {clinica.anosExperiencia} anos, a {clinica.nome} cuida da
@@ -353,6 +277,34 @@ function Sobre() {
             Aqui, tecnologia e experiência caminham junto com um atendimento
             humano, no ritmo de cada paciente.
           </p>
+          <figure className="mt-9 border-l-2 border-teal-main/40 pl-6">
+            <blockquote className="font-display text-2xl leading-snug text-teal-deep italic">
+              “O sorriso é o mais sincero cartão de visitas.”
+            </blockquote>
+            <figcaption className="mt-3 text-sm text-ink/60">
+              {clinica.responsavel} · {clinica.cargo} · {clinica.cro}
+            </figcaption>
+          </figure>
+          <div className="mt-10 flex flex-wrap gap-x-12 gap-y-5">
+            <div>
+              <p className="font-display text-4xl font-bold text-teal-deep">
+                <Counter to={clinica.anosExperiencia} suffix="+" />
+              </p>
+              <p className="mt-1 text-sm text-ink/60">anos de experiência</p>
+            </div>
+            <div>
+              <p className="font-display text-4xl font-bold text-teal-deep">
+                <Counter to={1400} suffix="+" />
+              </p>
+              <p className="mt-1 text-sm text-ink/60">seguidores no Instagram</p>
+            </div>
+            <div>
+              <p className="flex items-center gap-1.5 font-display text-4xl font-bold text-teal-deep">
+                5<Star className="h-7 w-7 fill-amber-400 text-amber-400" />
+              </p>
+              <p className="mt-1 text-sm text-ink/60">cuidado em cada detalhe</p>
+            </div>
+          </div>
           <a
             href={clinica.instagramLink}
             target="_blank"
