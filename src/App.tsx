@@ -1,11 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react'
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useInView,
-  animate,
-} from 'framer-motion'
+import { useRef, type ReactNode } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import {
   Anchor,
   AlignCenterHorizontal,
@@ -50,33 +44,14 @@ function Reveal({
   )
 }
 
-// ---------- Contador animado (repete ao voltar à tela) ----------
-function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: false, margin: '-60px' })
-
-  useEffect(() => {
-    if (!inView || !ref.current) return
-    const controls = animate(0, to, {
-      duration: 1.1,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => {
-        if (ref.current) ref.current.textContent = `${Math.round(v)}${suffix}`
-      },
-      onComplete: () => {
-        if (ref.current) ref.current.textContent = `${to}${suffix}`
-      },
-    })
-    return () => {
-      controls.stop()
-      // Nunca deixa número parcial (ex.: "1+") se a rolagem interromper.
-      if (ref.current) ref.current.textContent = `${to}${suffix}`
-    }
-  }, [inView, to, suffix])
-
+// ---------- Número de destaque ESTÁTICO ----------
+// Sem animação de contagem: o valor final aparece desde o primeiro instante,
+// em qualquer largura de tela. (A contagem animada bugava no celular e
+// mostrava números parciais; a entrada suave fica por conta do Reveal.)
+function NumeroDestaque({ valor, suffix = '' }: { valor: number; suffix?: string }) {
   return (
-    <span ref={ref} className="whitespace-nowrap tabular-nums">
-      {to}
+    <span className="whitespace-nowrap tabular-nums">
+      {valor}
       {suffix}
     </span>
   )
@@ -361,13 +336,13 @@ function Sobre() {
           <div className="mt-9 grid grid-cols-3 gap-3 sm:mt-10 sm:flex sm:flex-wrap sm:gap-x-12 sm:gap-y-5">
             <div>
               <p className="font-display text-[1.85rem] font-bold text-balance text-teal-deep sm:text-4xl">
-                <Counter to={clinica.anosExperiencia} suffix="+" />
+                <NumeroDestaque valor={clinica.anosExperiencia} suffix="+" />
               </p>
               <p className="mt-1 text-xs leading-snug text-ink/60 sm:text-sm">anos de experiência</p>
             </div>
             <div>
               <p className="font-display text-[1.85rem] font-bold text-balance text-teal-deep sm:text-4xl">
-                <Counter to={1400} suffix="+" />
+                <NumeroDestaque valor={1400} suffix="+" />
               </p>
               <p className="mt-1 text-xs leading-snug text-ink/60 sm:text-sm">seguidores no Instagram</p>
             </div>
@@ -498,13 +473,13 @@ function Responsavel() {
             <div className="mt-8 grid grid-cols-2 gap-4 sm:mt-9 sm:gap-5">
               <div className="rounded-3xl bg-teal-mist p-5 text-center sm:p-6">
                 <p className="font-display text-[1.85rem] font-bold text-balance text-teal-deep sm:text-4xl">
-                  <Counter to={clinica.anosExperiencia} suffix="+" />
+                  <NumeroDestaque valor={clinica.anosExperiencia} suffix="+" />
                 </p>
                 <p className="mt-1 text-xs leading-snug text-ink/60 sm:text-sm">anos de experiência</p>
               </div>
               <div className="rounded-3xl bg-teal-mist p-5 text-center sm:p-6">
                 <p className="font-display text-[1.85rem] font-bold text-balance text-teal-deep sm:text-4xl">
-                  <Counter to={100} suffix="%" />
+                  <NumeroDestaque valor={100} suffix="%" />
                 </p>
                 <p className="mt-1 text-xs leading-snug text-ink/60 sm:text-sm">compromisso com você</p>
               </div>
