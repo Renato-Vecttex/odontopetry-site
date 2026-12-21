@@ -1,5 +1,5 @@
-import { useRef, type ReactNode } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef, useState, type ReactNode } from 'react'
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
   Anchor,
   AlignCenterHorizontal,
@@ -90,11 +90,37 @@ function Header() {
     ['Depoimentos', '#depoimentos'],
     ['Localização', '#localizacao'],
   ] as const
+
+  // Esconde ao rolar para baixo, reaparece ao rolar para cima (celular e PC).
+  // Sempre visível perto do topo; limiar de 8px evita piscar com micro-rolagens
+  // (o delta acumula até passar do limiar). A barra de links do mobile fica
+  // dentro do header, então esconde/mostra junto.
+  const [visivel, setVisivel] = useState(true)
+  const ultimoY = useRef(0)
+  const { scrollY } = useScroll()
+  const reduzirMovimento = useReducedMotion()
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    if (y <= 120) {
+      setVisivel(true)
+      ultimoY.current = y
+      return
+    }
+    const delta = y - ultimoY.current
+    if (Math.abs(delta) < 8) return
+    setVisivel(delta < 0)
+    ultimoY.current = y
+  })
+
   return (
     <motion.header
       initial={{ y: -70, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      animate={visivel ? { y: 0, opacity: 1 } : { y: '-110%', opacity: 0 }}
+      transition={
+        reduzirMovimento
+          ? { duration: 0 }
+          : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }
+      }
+      style={{ pointerEvents: visivel ? 'auto' : 'none' }}
       className="fixed inset-x-0 top-0 z-50 border-b border-teal-main/10 bg-white/85 backdrop-blur-md"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-5">
