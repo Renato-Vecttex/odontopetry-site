@@ -139,17 +139,17 @@ function Header() {
   )
 }
 
-// Dentinhos em contorno descendo bem discretos atrás do hero (só nas bordas).
+// Dentinhos em contorno descendo atrás do hero (bordas, visíveis mas elegantes).
 function DentinhosFundo() {
   const dentes = [
-    { left: '4%', size: 54, duration: 38, delay: -6, opacity: 0.1 },
-    { left: '11%', size: 30, duration: 28, delay: -19, opacity: 0.08 },
-    { left: '17%', size: 78, duration: 46, delay: -31, opacity: 0.06 },
-    { left: '24%', size: 24, duration: 24, delay: -11, opacity: 0.07 },
-    { left: '74%', size: 26, duration: 26, delay: -15, opacity: 0.07 },
-    { left: '82%', size: 66, duration: 42, delay: -24, opacity: 0.07 },
-    { left: '89%', size: 34, duration: 30, delay: -4, opacity: 0.09 },
-    { left: '94%', size: 48, duration: 36, delay: -27, opacity: 0.08 },
+    { left: '3%', size: 84, duration: 38, delay: -6, opacity: 0.3 },
+    { left: '10%', size: 46, duration: 28, delay: -19, opacity: 0.24 },
+    { left: '16%', size: 112, duration: 46, delay: -31, opacity: 0.2 },
+    { left: '23%', size: 38, duration: 24, delay: -11, opacity: 0.26 },
+    { left: '73%', size: 42, duration: 26, delay: -15, opacity: 0.26 },
+    { left: '80%', size: 96, duration: 42, delay: -24, opacity: 0.22 },
+    { left: '88%', size: 52, duration: 30, delay: -4, opacity: 0.28 },
+    { left: '93%', size: 72, duration: 36, delay: -27, opacity: 0.24 },
   ]
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -167,9 +167,10 @@ function DentinhosFundo() {
           <svg
             viewBox="0 0 48 48"
             style={{ width: d.size, height: d.size }}
-            fill="none"
+            fill="currentColor"
+            fillOpacity="0.1"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="2.2"
             strokeLinejoin="round"
           >
             <path d="M24 12c-2.2-1.6-4.6-2.4-6.8-2.4-4 0-6.7 2.8-6.7 6.6 0 2.5 1 4.6 1.7 7 .6 2.1 1 4.4 1.4 6.7.3 1.9.7 4.6 2.4 4.6 2 0 1.9-3.2 2.6-5.2.5-1.5 1.4-3.3 3.4-3.3s2.9 1.8 3.4 3.3c.7 2 .6 5.2 2.6 5.2 1.7 0 2.1-2.7 2.4-4.6.4-2.3.8-4.6 1.4-6.7.7-2.4 1.7-4.5 1.7-7 0-3.8-2.7-6.6-6.7-6.6-2.2 0-4.6.8-6.8 2.4Z" />
