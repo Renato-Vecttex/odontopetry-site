@@ -17,8 +17,7 @@ export const clinica = {
   telefoneLink: 'tel:+555134903582',
   // WhatsApp oficial confirmado a partir do Instagram da clínica.
   whatsappDisplay: '(51) 99986-6081',
-  whatsappLink:
-    'https://wa.me/5551999866081?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o.',
+  whatsappNumero: '5551999866081',
   email: 'odontopetry@gmail.com',
   instagram: '@odontopetry',
   instagramLink: 'https://www.instagram.com/odontopetry/',
@@ -30,41 +29,72 @@ export const clinica = {
   anosExperiencia: 30,
 }
 
+// Mensagens pré-preenchidas do WhatsApp, personalizadas por botão/contexto,
+// para o cliente só clicar e enviar, sem precisar digitar.
+export const mensagensWhatsapp = {
+  agendarAvaliacao:
+    'Olá! Vi o site da Odonto Petry e gostaria de agendar uma avaliação. Podem me passar os horários disponíveis?',
+  hero:
+    'Olá! Conheci a Odonto Petry pelo site e gostaria de agendar uma avaliação. Podem me ajudar?',
+  flutuante:
+    'Olá! Estava no site da Odonto Petry e gostaria de mais informações. Podem me ajudar?',
+  localizacao:
+    'Olá! Vi o endereço da Odonto Petry no site e gostaria de agendar uma visita. Quais horários vocês têm disponíveis?',
+  ctaFinal:
+    'Olá! Vi o site da Odonto Petry e quero agendar uma avaliação sem compromisso. Podem me passar os horários disponíveis?',
+}
+
+export function whatsappLink(mensagem: string) {
+  return `https://wa.me/${clinica.whatsappNumero}?text=${encodeURIComponent(mensagem)}`
+}
+
 // MODELO EDITÁVEL: tratamentos típicos de clínica odontológica.
 // Ajustar conforme os serviços reais da clínica.
 export const tratamentos = [
   {
     titulo: 'Implantes',
+    mensagemWhatsapp:
+      'Olá! Vi o site da Odonto Petry e gostaria de saber mais sobre implantes. Podem me passar informações e horários disponíveis para uma avaliação?',
     descricao:
       'Recupere a função e a confiança do sorriso com planejamento cuidadoso, do diagnóstico à prótese final.',
     icone: 'anchor',
   },
   {
     titulo: 'Ortodontia',
+    mensagemWhatsapp:
+      'Olá! Vi o site da Odonto Petry e gostaria de saber mais sobre ortodontia (aparelho). Podem me passar informações e horários disponíveis para uma avaliação?',
     descricao:
       'Alinhamento dos dentes com acompanhamento próximo em cada etapa do tratamento.',
     icone: 'align',
   },
   {
     titulo: 'Clareamento',
+    mensagemWhatsapp:
+      'Olá! Vi o site da Odonto Petry e gostaria de saber mais sobre clareamento dental. Podem me passar informações e horários disponíveis?',
     descricao:
       'Sorriso mais branco com segurança, respeitando a saúde do esmalte e a sensibilidade de cada paciente.',
     icone: 'sparkles',
   },
   {
     titulo: 'Próteses',
+    mensagemWhatsapp:
+      'Olá! Vi o site da Odonto Petry e gostaria de saber mais sobre próteses. Podem me passar informações e horários disponíveis para uma avaliação?',
     descricao:
       'Reabilitação oral para voltar a mastigar, falar e sorrir com conforto e naturalidade.',
     icone: 'layers',
   },
   {
     titulo: 'Clínica geral',
+    mensagemWhatsapp:
+      'Olá! Vi o site da Odonto Petry e gostaria de agendar uma consulta de clínica geral (limpeza, revisão e cuidados de rotina). Quais horários vocês têm disponíveis?',
     descricao:
       'Prevenção, limpeza, restaurações e o cuidado contínuo que mantém sua saúde bucal em dia.',
     icone: 'shield',
   },
   {
     titulo: 'Estética do sorriso',
+    mensagemWhatsapp:
+      'Olá! Vi o site da Odonto Petry e gostaria de saber mais sobre estética do sorriso. Podem me passar informações e horários disponíveis para uma avaliação?',
     descricao:
       'Harmonia entre dentes, gengiva e rosto, com resultado natural e pensado para você.',
     icone: 'smile',

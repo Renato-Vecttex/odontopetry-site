@@ -24,7 +24,7 @@ import {
   Award,
   ChevronDown,
 } from 'lucide-react'
-import { clinica, tratamentos, depoimentos } from './data'
+import { clinica, tratamentos, depoimentos, mensagensWhatsapp, whatsappLink } from './data'
 
 // ---------- Animação de entrada que REPETE ao rolar (once: false) ----------
 function Reveal({
@@ -129,7 +129,7 @@ function Header() {
           ))}
         </nav>
         <a
-          href={clinica.whatsappLink}
+          href={whatsappLink(mensagensWhatsapp.agendarAvaliacao)}
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-teal-main px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-teal-main/25 transition hover:-translate-y-0.5 hover:bg-teal-deep"
@@ -239,7 +239,7 @@ function Hero() {
           className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5"
         >
           <a
-            href={clinica.whatsappLink}
+            href={whatsappLink(mensagensWhatsapp.hero)}
             target="_blank"
             rel="noreferrer"
             className="inline-flex w-full max-w-sm items-center justify-center gap-3 rounded-full bg-teal-main px-10 py-5 text-lg font-semibold text-white shadow-xl shadow-teal-main/25 transition hover:-translate-y-0.5 hover:bg-teal-deep sm:w-auto"
@@ -405,7 +405,7 @@ function Tratamentos() {
                 <h3 className="mt-6 font-display text-2xl font-bold text-teal-deep">{t.titulo}</h3>
                 <p className="mt-3 leading-relaxed text-ink/70">{t.descricao}</p>
                 <a
-                  href={clinica.whatsappLink}
+                  href={whatsappLink(t.mensagemWhatsapp)}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-main opacity-0 transition duration-500 group-hover:opacity-100"
@@ -592,7 +592,7 @@ function LocalizacaoContato() {
               <h3 className="font-display text-xl font-bold text-teal-deep">Fale com a clínica</h3>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <a
-                  href={clinica.whatsappLink}
+                  href={whatsappLink(mensagensWhatsapp.localizacao)}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-teal-main px-5 py-3 font-semibold text-white shadow-lg shadow-teal-main/25 transition hover:-translate-y-0.5 hover:bg-teal-deep sm:col-span-2"
@@ -600,16 +600,10 @@ function LocalizacaoContato() {
                   <MessageCircle className="h-5 w-5" /> Agendar pelo WhatsApp
                 </a>
                 <a
-                  href={clinica.telefoneLink}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-teal-main/25 bg-white px-5 py-3 font-semibold text-teal-deep transition hover:-translate-y-0.5"
-                >
-                  <Phone className="h-4 w-4" /> {clinica.telefoneDisplay}
-                </a>
-                <a
                   href={clinica.instagramLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-teal-main/25 bg-white px-5 py-3 font-semibold text-teal-deep transition hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-teal-main/25 bg-white px-5 py-3 font-semibold text-teal-deep transition hover:-translate-y-0.5 sm:col-span-2"
                 >
                   <Instagram className="h-4 w-4" /> {clinica.instagram}
                 </a>
@@ -647,7 +641,7 @@ function CtaFinal() {
             sem compromisso.
           </p>
           <a
-            href={clinica.whatsappLink}
+            href={whatsappLink(mensagensWhatsapp.ctaFinal)}
             target="_blank"
             rel="noreferrer"
             className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 font-semibold text-teal-deep shadow-2xl transition hover:-translate-y-0.5 hover:shadow-white/20"
@@ -712,7 +706,7 @@ function Footer() {
 function BotaoFlutuante() {
   return (
     <motion.a
-      href={clinica.whatsappLink}
+      href={whatsappLink(mensagensWhatsapp.flutuante)}
       target="_blank"
       rel="noreferrer"
       initial={{ opacity: 0, scale: 0.6, y: 24 }}
