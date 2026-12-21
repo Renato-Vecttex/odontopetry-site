@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   Smile,
   MapPin,
-  Phone,
   Mail,
   Clock,
   Instagram,
@@ -678,7 +677,6 @@ function Footer() {
           <h3 className="font-display text-lg font-bold text-white">Contato</h3>
           <ul className="mt-4 space-y-2.5">
             <li className="flex gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {clinica.endereco}, {clinica.bairro}, {clinica.cidade}</li>
-            <li className="flex gap-2.5"><Phone className="mt-0.5 h-4 w-4 shrink-0" /> {clinica.telefoneDisplay}</li>
             <li className="flex gap-2.5"><Mail className="mt-0.5 h-4 w-4 shrink-0" /> {clinica.email}</li>
             <li className="flex gap-2.5"><Instagram className="mt-0.5 h-4 w-4 shrink-0" /> {clinica.instagram}</li>
           </ul>

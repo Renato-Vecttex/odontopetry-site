@@ -13,8 +13,6 @@ export const clinica = {
   cro: 'CRO-RS 8247',
   endereco: 'Av. Dorival Cândido Luz de Oliveira, 8020',
   bairro: 'Bom Princípio',
-  telefoneDisplay: '(51) 3490-3582',
-  telefoneLink: 'tel:+555134903582',
   // WhatsApp oficial confirmado a partir do Instagram da clínica.
   whatsappDisplay: '(51) 99986-6081',
   whatsappNumero: '5551999866081',

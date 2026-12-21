@@ -40,7 +40,7 @@ npm.cmd run build
 
 ## Onde editar
 
-Quase tudo fica em **`src/data.ts`** — nome, endereço, telefone, e-mail,
+Quase tudo fica em **`src/data.ts`** — nome, endereço, WhatsApp, e-mail,
 Instagram, horários, tratamentos e depoimentos. Troque os dados ali para
 adaptar o modelo a outra clínica.
 
@@ -48,9 +48,8 @@ adaptar o modelo a outra clínica.
 
 O botão principal de agendamento usa o WhatsApp oficial confirmado a
 partir do Instagram da clínica: **(51) 99986-6081**, no link
-`wa.me/5551999866081` com mensagem pré-preenchida. O **(51) 3490-3582**
-fica como telefone fixo secundário na seção de contato. Para trocar
-qualquer número, basta alterar `src/data.ts`.
+`wa.me/5551999866081` com mensagem pré-preenchida. Para trocar
+o número, basta alterar `src/data.ts`.
 
 ## Seções
 
