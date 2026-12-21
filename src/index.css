@@ -13,9 +13,11 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   font-family: var(--font-sans);
   color: var(--color-ink);
   background: #fff;
@@ -63,4 +65,21 @@ body {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Mídia nunca estoura a largura da tela (mobile) */
+img,
+svg,
+iframe,
+video {
+  max-width: 100%;
+}
+
+/* Barra de links do header mobile sem barra de rolagem visível */
+.no-scrollbar {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
