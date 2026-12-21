@@ -80,15 +80,18 @@ const icones: Record<string, ReactNode> = {
   smile: <Smile className="h-7 w-7" />,
 }
 
+// Traçado único do dente, perfeitamente simétrico em torno do eixo x=24
+// (cada ponto da esquerda tem o espelho exato na direita) e centrado no
+// viewBox 48x48: coroa de y=11.5 a raízes em y=36.5, centro vertical em 24.
+const TOOTH_PATH =
+  'M24 14.3C22.6 12.7 20.2 11.5 17.6 11.5C13.9 11.5 11 14.2 11 17.9C11 20.4 11.9 22.5 12.5 24.9C13.1 27.2 13.5 29.5 13.9 31.7C14.3 34 14.8 36.5 16.6 36.5C18.5 36.5 18.7 33.3 19.4 31.3C20 29.6 21.6 28.1 24 28.1C26.4 28.1 28 29.6 28.6 31.3C29.3 33.3 29.5 36.5 31.4 36.5C33.2 36.5 33.7 34 34.1 31.7C34.5 29.5 34.9 27.2 35.5 24.9C36.1 22.5 37 20.4 37 17.9C37 14.2 34.1 11.5 30.4 11.5C27.8 11.5 25.4 12.7 24 14.3Z'
+
 function LogoMark({ className = 'h-10 w-10' }: { className?: string }) {
-  // Símbolo próprio em SVG: dente estilizado dentro de um arco.
+  // Símbolo próprio em SVG: dente estilizado e ereto dentro de um círculo.
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
       <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeWidth="2.5" opacity="0.35" />
-      <path
-        d="M24 12c-2.2-1.6-4.6-2.4-6.8-2.4-4 0-6.7 2.8-6.7 6.6 0 2.5 1 4.6 1.7 7 .6 2.1 1 4.4 1.4 6.7.3 1.9.7 4.6 2.4 4.6 2 0 1.9-3.2 2.6-5.2.5-1.5 1.4-3.3 3.4-3.3s2.9 1.8 3.4 3.3c.7 2 .6 5.2 2.6 5.2 1.7 0 2.1-2.7 2.4-4.6.4-2.3.8-4.6 1.4-6.7.7-2.4 1.7-4.5 1.7-7 0-3.8-2.7-6.6-6.7-6.6-2.2 0-4.6.8-6.8 2.4Z"
-        fill="currentColor"
-      />
+      <path d={TOOTH_PATH} fill="currentColor" />
     </svg>
   )
 }
@@ -173,7 +176,7 @@ function DentinhosFundo() {
             strokeWidth="2.2"
             strokeLinejoin="round"
           >
-            <path d="M24 12c-2.2-1.6-4.6-2.4-6.8-2.4-4 0-6.7 2.8-6.7 6.6 0 2.5 1 4.6 1.7 7 .6 2.1 1 4.4 1.4 6.7.3 1.9.7 4.6 2.4 4.6 2 0 1.9-3.2 2.6-5.2.5-1.5 1.4-3.3 3.4-3.3s2.9 1.8 3.4 3.3c.7 2 .6 5.2 2.6 5.2 1.7 0 2.1-2.7 2.4-4.6.4-2.3.8-4.6 1.4-6.7.7-2.4 1.7-4.5 1.7-7 0-3.8-2.7-6.6-6.7-6.6-2.2 0-4.6.8-6.8 2.4Z" />
+            <path d={TOOTH_PATH} />
           </svg>
         </span>
       ))}
