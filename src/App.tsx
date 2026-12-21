@@ -190,25 +190,25 @@ function Hero() {
     >
       {/* Brilho suave de fundo, sem poluir */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/2 left-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-main/[0.07] blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 h-[720px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-main/[0.07] blur-3xl" />
       </div>
       <DentinhosFundo />
 
-      <div className="relative mx-auto max-w-3xl text-center">
+      <div className="relative mx-auto w-full max-w-5xl text-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="flex justify-center text-teal-main"
         >
-          <LogoMark className="h-16 w-16" />
+          <LogoMark className="h-24 w-24 sm:h-28 sm:w-28" />
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 font-display text-6xl leading-[1.05] font-semibold tracking-[-0.01em] text-teal-deep sm:text-7xl lg:text-8xl"
+          className="mt-10 font-display text-[clamp(3.75rem,13vw,8.5rem)] leading-[1.02] font-semibold tracking-[-0.01em] text-teal-deep"
         >
           {clinica.nome}
         </motion.h1>
@@ -217,7 +217,7 @@ function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.55, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 text-sm font-semibold tracking-[0.42em] text-teal-main uppercase sm:text-base"
+          className="mt-7 text-base font-semibold tracking-[0.46em] text-teal-main uppercase sm:text-xl"
         >
           {clinica.slogan}
         </motion.p>
@@ -226,27 +226,27 @@ function Hero() {
           initial={{ scaleX: 0, opacity: 0 }}
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{ delay: 0.85, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-10 h-px w-24 bg-teal-main/40"
+          className="mx-auto mt-12 h-px w-36 bg-teal-main/40"
         />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.05, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+          className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5"
         >
           <a
             href={clinica.whatsappLink}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full bg-teal-main px-8 py-4 font-semibold text-white shadow-xl shadow-teal-main/25 transition hover:-translate-y-0.5 hover:bg-teal-deep"
+            className="inline-flex w-full max-w-sm items-center justify-center gap-3 rounded-full bg-teal-main px-10 py-5 text-lg font-semibold text-white shadow-xl shadow-teal-main/25 transition hover:-translate-y-0.5 hover:bg-teal-deep sm:w-auto"
           >
-            <MessageCircle className="h-5 w-5" />
+            <MessageCircle className="h-6 w-6 shrink-0" />
             Agendar pelo WhatsApp
           </a>
           <a
             href="#tratamentos"
-            className="inline-flex items-center gap-2 rounded-full border border-teal-main/30 bg-white px-8 py-4 font-semibold text-teal-deep transition hover:-translate-y-0.5 hover:border-teal-main"
+            className="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-full border border-teal-main/30 bg-white px-10 py-5 text-lg font-semibold text-teal-deep transition hover:-translate-y-0.5 hover:border-teal-main sm:w-auto"
           >
             Ver tratamentos
           </a>
