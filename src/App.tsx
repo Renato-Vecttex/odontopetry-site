@@ -139,6 +139,47 @@ function Header() {
   )
 }
 
+// Dentinhos em contorno descendo bem discretos atrás do hero (só nas bordas).
+function DentinhosFundo() {
+  const dentes = [
+    { left: '4%', size: 54, duration: 38, delay: -6, opacity: 0.1 },
+    { left: '11%', size: 30, duration: 28, delay: -19, opacity: 0.08 },
+    { left: '17%', size: 78, duration: 46, delay: -31, opacity: 0.06 },
+    { left: '24%', size: 24, duration: 24, delay: -11, opacity: 0.07 },
+    { left: '74%', size: 26, duration: 26, delay: -15, opacity: 0.07 },
+    { left: '82%', size: 66, duration: 42, delay: -24, opacity: 0.07 },
+    { left: '89%', size: 34, duration: 30, delay: -4, opacity: 0.09 },
+    { left: '94%', size: 48, duration: 36, delay: -27, opacity: 0.08 },
+  ]
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {dentes.map((d, i) => (
+        <span
+          key={i}
+          className="tooth-drift absolute top-0 text-teal-main"
+          style={{
+            left: d.left,
+            opacity: d.opacity,
+            animationDuration: `${d.duration}s`,
+            animationDelay: `${d.delay}s`,
+          }}
+        >
+          <svg
+            viewBox="0 0 48 48"
+            style={{ width: d.size, height: d.size }}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          >
+            <path d="M24 12c-2.2-1.6-4.6-2.4-6.8-2.4-4 0-6.7 2.8-6.7 6.6 0 2.5 1 4.6 1.7 7 .6 2.1 1 4.4 1.4 6.7.3 1.9.7 4.6 2.4 4.6 2 0 1.9-3.2 2.6-5.2.5-1.5 1.4-3.3 3.4-3.3s2.9 1.8 3.4 3.3c.7 2 .6 5.2 2.6 5.2 1.7 0 2.1-2.7 2.4-4.6.4-2.3.8-4.6 1.4-6.7.7-2.4 1.7-4.5 1.7-7 0-3.8-2.7-6.6-6.7-6.6-2.2 0-4.6.8-6.8 2.4Z" />
+          </svg>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function Hero() {
   // Primeira tela minimalista: só o nome da clínica, muito respiro e os botões.
   return (
@@ -150,6 +191,7 @@ function Hero() {
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-1/2 left-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-main/[0.07] blur-3xl" />
       </div>
+      <DentinhosFundo />
 
       <div className="relative mx-auto max-w-3xl text-center">
         <motion.div
@@ -165,7 +207,7 @@ function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 font-display text-6xl leading-[1.05] font-bold tracking-tight text-teal-deep sm:text-7xl lg:text-8xl"
+          className="mt-8 font-display text-6xl leading-[1.05] font-semibold tracking-[-0.01em] text-teal-deep sm:text-7xl lg:text-8xl"
         >
           {clinica.nome}
         </motion.h1>
